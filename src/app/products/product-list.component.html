@@ -1,0 +1,13 @@
+<div class="product-container">
+  <h2>Products</h2>
+  <button (click)="logout()">Logout</button>
+  <div *ngIf="loading">Loading products...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <ul *ngIf="!loading && !error">
+    <li *ngFor="let product of products">
+      <h3>{{ product.name }}</h3>
+      <p>Price: ${{ product.price }}</p>
+      <p>{{ product.description }}</p>
+    </li>
+  </ul>
+</div>

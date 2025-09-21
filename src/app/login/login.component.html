@@ -1,0 +1,16 @@
+<div class="login-container">
+  <h2>Login</h2>
+  <form (ngSubmit)="onSubmit()">
+    <div>
+      <label for="username">Username:</label>
+      <input type="text" id="username" [(ngModel)]="username" required>
+    </div>
+    <div>
+      <label for="password">Password:</label>
+      <input type="password" id="password" [(ngModel)]="password" required>
+    </div>
+    <button type="submit" [disabled]="loading">Login</button>
+    <p *ngIf="error" class="error">{{ error }}</p>
+    <p *ngIf="loading">Loading...</p>
+  </form>
+</div>
